@@ -61,6 +61,8 @@ def save_record(product_key: str, record: list) -> None:
 
 def period_for(product_key: str, today: date) -> tuple:
     """商品ごとの対象期間"""
+    if product_key.startswith("year_"):
+        raise SystemExit("1年間の記事はスケジューラ（scripts/run_scheduler.py）から出します")
     if product_key == "daily":
         # 夕方に投稿して、翌日の運勢を届ける
         start = today + timedelta(days=1)

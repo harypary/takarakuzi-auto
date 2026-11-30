@@ -4,8 +4,8 @@ note には「1時間に6本」「1日におよそ16本」の公開上限があ�
 毎日12本＋週間12本が同じ日に重なると上限を超え、翌日の毎日投稿まで欠けてしまう。
 そこで2時間おきに起動し、その時点で出すべき記事を優先順に並べて、枠の範囲で少しずつ出す。
 
-  優先順：毎日（今日・明日分） → ランキング → 週間 → 集中鑑定（同じ商品の中は締め切りが早い順）
-  週間・集中鑑定は、まだ出ていない毎日分の枠を残したうえで、空いた枠だけを使う。
+  優先順：価格の高い順（年間・集中鑑定 1,980円 → 週間 980円 → ランキング 500円 → 毎日 300円）。
+  同じ価格の中は締め切りが早い順。12月は集中鑑定を休み、来年1年間の記事（総合・恋愛）を出す。
 
   python scripts/run_scheduler.py --dry-run   # 今出す予定の記事と残り枠を表示するだけ
   python scripts/run_scheduler.py             # 投稿する
@@ -32,14 +32,14 @@ from src.config import OUTPUT_DIR
 from src.content import love_article
 from src.content.compliance import assert_clean
 from src.content.love_narrator import narrate
-from src.love_config import BRAND, MAX_PUBLISH_PER_DAY, MAX_PUBLISH_PER_HOUR, POST_INTERVAL, PRODUCTS
+from src.love_config import (BRAND, INTENSIVE_PAUSE, MAX_PUBLISH_PER_DAY, MAX_PUBLISH_PER_HOUR, POST_INTERVAL,
+                             PRODUCTS, YEAR_READING)
 from src.publishers.cover import generate_ranking_cover, generate_sign_cover
 from src.utils.dates import now_jst, week_start
 from src.utils.logger import get_logger
 
 logger = get_logger("run_scheduler")
 
-PRODUCT_ORDER = {"daily": 0, "summary": 1, "weekly": 2, "intensive": 3}
 SIGN_ORDER = {s["en"]: i for i, s in enumerate(ZODIAC_SIGNS)}
 TODAY_DAILY_UNTIL_HOUR = 21  # 今日の分の毎日投稿は、この時刻を過ぎたら出さない（読まれる時間がない）
 
@@ -58,6 +58,8 @@ class Task:
 
     def label(self) -> str:
         name = self.sign["name"] if self.sign else "12星座"
+        if self.product.startswith("year_"):
+            return f"{self.start.year}年・{PRODUCTS[self.product].name}　{name}"
         return f"{PRODUCTS[self.product].name}（{self.start.month}/{self.start.day}〜）{name}"
 
 
@@ -97,41 +99,50 @@ def due_tasks(now: datetime) -> list:
     if today.weekday() <= 1:
         tasks += _per_sign("weekly", this_monday, this_monday)
 
-    # 集中鑑定：開始の1週間前から、開始後2日まで
+    # 集中鑑定：開始の1週間前から、開始後2日まで（12月に始まる回は、来年1年間の記事に差し替えて休む）
     for monday in (this_monday, next_monday):
-        if is_intensive_week(monday) and monday - timedelta(days=7) <= today <= monday + timedelta(days=2):
+        paused = INTENSIVE_PAUSE[0] <= monday <= INTENSIVE_PAUSE[1]
+        if (not paused and is_intensive_week(monday)
+                and monday - timedelta(days=7) <= today <= monday + timedelta(days=2)):
             tasks += _per_sign("intensive", monday, monday)
+
+    # 12月の臨時企画：来年1年間の運勢・恋愛運
+    if YEAR_READING["from"] <= today <= YEAR_READING["until"]:
+        year = YEAR_READING["target_year"]
+        for product in ("year_general", "year_love"):
+            for sign in ZODIAC_SIGNS:
+                tasks.append(Task(product, date(year, 1, 1), date(year, 12, 31), sign, YEAR_READING["deadline"]))
     return tasks
 
 
 def sort_key(task: Task):
-    return (PRODUCT_ORDER[task.product] > 0, task.deadline, PRODUCT_ORDER[task.product],
-            SIGN_ORDER.get(task.sign_en, 99))
+    """価格の高い順。同じ価格なら締め切りの早い順、同じ星座の総合と恋愛を交互に"""
+    return (-PRODUCTS[task.product].price, task.deadline, SIGN_ORDER.get(task.sign_en, 99), task.product)
 
 
 def plan(pending: list, day_used: int, hour_used: int) -> list:
-    """今回の実行で出す記事。まだ出ていない毎日分の枠は、ほかの商品に使わせない"""
-    pending = sorted(pending, key=sort_key)
-    daily_left = sum(1 for t in pending if t.product == "daily")
-    chosen = []
-    for task in pending:
-        if hour_used + len(chosen) >= MAX_PUBLISH_PER_HOUR or day_used + len(chosen) >= MAX_PUBLISH_PER_DAY:
-            break
-        if task.product == "daily":
-            chosen.append(task)
-            daily_left -= 1
-            continue
-        free_after_daily = MAX_PUBLISH_PER_DAY - day_used - len(chosen) - daily_left
-        if free_after_daily > 0:
-            chosen.append(task)
-    return chosen
+    """今回の実行で出す記事（高単価から順に、1時間・1日の残り枠まで）"""
+    room = min(MAX_PUBLISH_PER_HOUR - hour_used, MAX_PUBLISH_PER_DAY - day_used)
+    if room <= 0:
+        return []
+    return sorted(pending, key=sort_key)[:room]
 
 
 def make_article(task: Task):
     product = PRODUCTS[task.product]
     stem = f"{task.product}_{task.start.isoformat()}_{task.sign_en}"
     period_text = f"{task.start.month}/{task.start.day}〜{task.end.month}/{task.end.day}"
-    if product.per_sign:
+    if task.product.startswith("year_"):
+        from src.astro.year import year_data
+        from src.content.year_article import build_year_general, build_year_love
+
+        yd = year_data(task.sign, task.start.year)
+        builder = build_year_general if task.product == "year_general" else build_year_love
+        article = builder(yd, BRAND)
+        headline = f"{task.start.year}年の運勢" if task.product == "year_general" else f"{task.start.year}年の恋愛運"
+        cover = generate_sign_cover(task.sign, headline, f"{task.start.year}年1月〜12月",
+                                    OUTPUT_DIR / "images" / f"{stem}.png")
+    elif product.per_sign:
         data = period_data(task.sign, task.start, task.end)
         article = getattr(love_article, product.builder)(data, BRAND, narrate(product.key, data=data))
         cover = generate_sign_cover(task.sign, HEADLINES[product.key], period_text,
