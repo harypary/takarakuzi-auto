@@ -22,5 +22,29 @@
   "price": 1980,
   "url": "https://note.com/koi_hoshiyomi/n/na144beb63991",
   "posted_at": "2026-12-01T05:21:45+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "cancer",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/nb1d237609797",
+  "posted_at": "2026-12-01T18:52:45+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "leo",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/n3cdfddb88101",
+  "posted_at": "2026-12-01T18:58:35+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "virgo",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/n8dcf2d5cf22e",
+  "posted_at": "2026-12-01T19:04:26+09:00"
  }
 ]
