@@ -46,5 +46,29 @@
   "price": 1980,
   "url": "https://note.com/koi_hoshiyomi/n/n8dcf2d5cf22e",
   "posted_at": "2026-12-01T19:04:26+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "libra",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/n580e55507e73",
+  "posted_at": "2026-12-02T16:51:47+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "scorpio",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/n5f1c8c4b4078",
+  "posted_at": "2026-12-02T16:57:37+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "sagittarius",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/nef64236f5508",
+  "posted_at": "2026-12-02T17:03:29+09:00"
  }
 ]
