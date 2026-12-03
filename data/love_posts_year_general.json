@@ -70,5 +70,29 @@
   "price": 1980,
   "url": "https://note.com/koi_hoshiyomi/n/nef64236f5508",
   "posted_at": "2026-12-02T17:03:29+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "capricorn",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/nc08502f6879d",
+  "posted_at": "2026-12-03T19:09:09+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "aquarius",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/ne511af71b5b8",
+  "posted_at": "2026-12-03T19:14:58+09:00"
+ },
+ {
+  "product": "year_general",
+  "period_start": "2027-01-01",
+  "sign": "pisces",
+  "price": 1980,
+  "url": "https://note.com/koi_hoshiyomi/n/ne2099c5b8231",
+  "posted_at": "2026-12-03T19:20:49+09:00"
  }
 ]
