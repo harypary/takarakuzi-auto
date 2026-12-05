@@ -3142,5 +3142,29 @@
   "price": 300,
   "url": "https://note.com/koi_hoshiyomi/n/ndc6f28346621",
   "posted_at": "2026-12-05T08:58:02+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-05",
+  "sign": "leo",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/n30463043cdd0",
+  "posted_at": "2026-12-05T16:28:34+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-05",
+  "sign": "virgo",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/n6b3e4dbd3cf6",
+  "posted_at": "2026-12-05T16:31:29+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-05",
+  "sign": "libra",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/n873b7702412a",
+  "posted_at": "2026-12-05T16:34:23+09:00"
  }
 ]
