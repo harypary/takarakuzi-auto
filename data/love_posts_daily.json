@@ -3238,5 +3238,37 @@
   "price": 300,
   "url": "https://note.com/koi_hoshiyomi/n/n7890701476db",
   "posted_at": "2026-12-06T08:10:06+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-06",
+  "sign": "capricorn",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/n0232212b00df",
+  "posted_at": "2026-12-06T12:53:01+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-06",
+  "sign": "aquarius",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/ne31c27d90ae5",
+  "posted_at": "2026-12-06T12:55:55+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-06",
+  "sign": "pisces",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/n42de2adc8426",
+  "posted_at": "2026-12-06T12:58:51+09:00"
+ },
+ {
+  "product": "daily",
+  "period_start": "2026-12-07",
+  "sign": "aries",
+  "price": 300,
+  "url": "https://note.com/koi_hoshiyomi/n/nafd0d9f27916",
+  "posted_at": "2026-12-06T13:01:47+09:00"
  }
 ]
