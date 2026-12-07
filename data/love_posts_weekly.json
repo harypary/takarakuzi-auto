@@ -414,5 +414,53 @@
   "price": 980,
   "url": "https://note.com/koi_hoshiyomi/n/n4c461df84c1e",
   "posted_at": "2026-12-05T02:09:33+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-14",
+  "sign": "aries",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n81a26974b73a",
+  "posted_at": "2026-12-08T00:05:42+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-14",
+  "sign": "taurus",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n16fae37db03a",
+  "posted_at": "2026-12-08T00:08:39+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-14",
+  "sign": "gemini",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n7d09c41fa044",
+  "posted_at": "2026-12-08T00:11:33+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-14",
+  "sign": "cancer",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n7b0c89f5b2d4",
+  "posted_at": "2026-12-08T00:14:28+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-14",
+  "sign": "leo",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/ne3e4d4d1d411",
+  "posted_at": "2026-12-08T00:17:24+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-14",
+  "sign": "virgo",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/nfa5138d6fc7a",
+  "posted_at": "2026-12-08T00:20:20+09:00"
  }
 ]
