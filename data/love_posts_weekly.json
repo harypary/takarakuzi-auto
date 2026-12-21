@@ -606,5 +606,37 @@
   "price": 980,
   "url": "https://note.com/koi_hoshiyomi/n/n7a53fa59857e",
   "posted_at": "2026-12-16T01:56:03+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-28",
+  "sign": "aries",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n4baa0dc7dc37",
+  "posted_at": "2026-12-22T02:51:23+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-28",
+  "sign": "taurus",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n183e8843eef0",
+  "posted_at": "2026-12-22T02:54:22+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-28",
+  "sign": "gemini",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/na2e4cd2b00b3",
+  "posted_at": "2026-12-22T02:57:21+09:00"
+ },
+ {
+  "product": "weekly",
+  "period_start": "2026-12-28",
+  "sign": "cancer",
+  "price": 980,
+  "url": "https://note.com/koi_hoshiyomi/n/n67ec566e5467",
+  "posted_at": "2026-12-22T03:00:19+09:00"
  }
 ]
