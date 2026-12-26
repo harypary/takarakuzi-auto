@@ -25,7 +25,19 @@ PRODUCTS = {
     # 12月の臨時企画（来年1年間）。年は YEAR_READING["target_year"]
     "year_general": Product("year_general", "1年間の運勢", 1980, True, 365, "build_year_general"),
     "year_love": Product("year_love", "1年間の恋愛運", 1980, True, 365, "build_year_love"),
+    # 恋の悩み特化（常設・時期に左右されない）。テーマの中身は src/content/concern_article.py
+    "concern_fukuen": Product("concern_fukuen", "復縁", 1980, True, 1, "build_concern"),
+    "concern_kekkon": Product("concern_kekkon", "結婚の時期", 1980, True, 1, "build_concern"),
+    "concern_kataomoi": Product("concern_kataomoi", "片思い", 1980, True, 1, "build_concern"),
+    "concern_wasurerarenai": Product("concern_wasurerarenai", "忘れられない人", 1980, True, 1, "build_concern"),
 }
+
+# 高単価だけの少量運用（2026-12 に検索から外れたため、量を絞って1,980円だけを出す）
+HIGH_PRICE_ONLY = True
+HIGH_PRICE_MIN = 1980        # この価格以上の商品だけを出す
+LOW_VOLUME_PER_DAY = 3       # 1日（直近24時間）の本数
+MAX_PER_RUN = 1              # 1回の実行で出す本数（1時間おきの実行で、1日の中に散らす）
+EVERGREEN_START = date(2000, 1, 1)   # 常設記事の記録用の日付（期間を持たない）
 
 # 12月は高単価枠を「来年1年間」の記事に差し替え、2週間集中鑑定は休む（1月から再開）
 YEAR_READING = {

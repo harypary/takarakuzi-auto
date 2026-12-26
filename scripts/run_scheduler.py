@@ -32,7 +32,8 @@ from src.config import OUTPUT_DIR
 from src.content import love_article
 from src.content.compliance import assert_clean
 from src.content.love_narrator import narrate
-from src.love_config import (BRAND, INTENSIVE_PAUSE, MAX_PUBLISH_PER_DAY, MAX_PUBLISH_PER_HOUR, POST_INTERVAL,
+from src.love_config import (BRAND, EVERGREEN_START, HIGH_PRICE_MIN, HIGH_PRICE_ONLY, INTENSIVE_PAUSE,
+                             LOW_VOLUME_PER_DAY, MAX_PER_RUN, MAX_PUBLISH_PER_DAY, MAX_PUBLISH_PER_HOUR, POST_INTERVAL,
                              PRODUCTS, YEAR_READING)
 from src.publishers.cover import generate_ranking_cover, generate_sign_cover
 from src.utils.dates import now_jst, week_start
@@ -58,6 +59,8 @@ class Task:
 
     def label(self) -> str:
         name = self.sign["name"] if self.sign else "12星座"
+        if self.product.startswith("concern_"):
+            return f"恋の悩み特化・{PRODUCTS[self.product].name}　{name}"
         if self.product.startswith("year_"):
             return f"{self.start.year}年・{PRODUCTS[self.product].name}　{name}"
         return f"{PRODUCTS[self.product].name}（{self.start.month}/{self.start.day}〜）{name}"
@@ -73,8 +76,28 @@ def _per_sign(product: str, start: date, deadline: date) -> list:
     return [Task(product, start, end, sign, deadline) for sign in ZODIAC_SIGNS]
 
 
-def due_tasks(now: datetime) -> list:
-    """いま出してよい記事（投稿済みかどうかは見ない）"""
+def due_tasks(now: datetime, high_price_only: bool = HIGH_PRICE_ONLY) -> list:
+    """いま出してよい記事（投稿済みかどうかは見ない）。高単価モードでは1,980円以上だけ"""
+    tasks = _all_due_tasks(now)
+    if high_price_only:
+        tasks = [t for t in tasks if PRODUCTS[t.product].price >= HIGH_PRICE_MIN]
+        tasks += _concern_tasks()
+    return tasks
+
+
+def _concern_tasks() -> list:
+    """恋の悩み特化（常設）。テーマの順に、12星座ずつ出す"""
+    from src.content.concern_article import THEME_ORDER
+
+    tasks = []
+    for index, theme in enumerate(THEME_ORDER):
+        for sign in ZODIAC_SIGNS:
+            tasks.append(Task(f"concern_{theme}", EVERGREEN_START, EVERGREEN_START, sign,
+                              date(2099, 1, 1) + timedelta(days=index)))
+    return tasks
+
+
+def _all_due_tasks(now: datetime) -> list:
     today = now.date()
     tasks = []
 
@@ -120,9 +143,12 @@ def sort_key(task: Task):
     return (-PRODUCTS[task.product].price, task.deadline, SIGN_ORDER.get(task.sign_en, 99), task.product)
 
 
-def plan(pending: list, day_used: int, hour_used: int) -> list:
+def plan(pending: list, day_used: int, hour_used: int, high_price_only: bool = HIGH_PRICE_ONLY) -> list:
     """今回の実行で出す記事（高単価から順に、1時間・1日の残り枠まで）"""
-    room = min(MAX_PUBLISH_PER_HOUR - hour_used, MAX_PUBLISH_PER_DAY - day_used)
+    if high_price_only:
+        room = min(MAX_PUBLISH_PER_HOUR - hour_used, LOW_VOLUME_PER_DAY - day_used, MAX_PER_RUN)
+    else:
+        room = min(MAX_PUBLISH_PER_HOUR - hour_used, MAX_PUBLISH_PER_DAY - day_used)
     if room <= 0:
         return []
     return sorted(pending, key=sort_key)[:room]
@@ -132,7 +158,14 @@ def make_article(task: Task):
     product = PRODUCTS[task.product]
     stem = f"{task.product}_{task.start.isoformat()}_{task.sign_en}"
     period_text = f"{task.start.month}/{task.start.day}〜{task.end.month}/{task.end.day}"
-    if task.product.startswith("year_"):
+    if task.product.startswith("concern_"):
+        from src.content.concern_article import THEMES, build_concern, concern_data
+
+        theme = task.product.split("_", 1)[1]
+        article = build_concern(theme, concern_data(task.sign, now_jst().date()), BRAND)
+        cover = generate_sign_cover(task.sign, THEMES[theme]["headline"], "今後6か月の流れ",
+                                    OUTPUT_DIR / "images" / f"{stem}.png")
+    elif task.product.startswith("year_"):
         from src.astro.year import year_data
         from src.content.year_article import build_year_general, build_year_love
 
@@ -174,7 +207,8 @@ def main():
     hour_used = recent_publish_count(60)
     chosen = plan(pending, day_used, hour_used)
 
-    logger.info(f"=== {now:%m/%d %H:%M} 未投稿 {len(pending)}本／直近24時間 {day_used}本（上限{MAX_PUBLISH_PER_DAY}）"
+    day_cap = LOW_VOLUME_PER_DAY if HIGH_PRICE_ONLY else MAX_PUBLISH_PER_DAY
+    logger.info(f"=== {now:%m/%d %H:%M} 未投稿 {len(pending)}本／直近24時間 {day_used}本（上限{day_cap}）"
                 f"／直近1時間 {hour_used}本（上限{MAX_PUBLISH_PER_HOUR}） → 今回 {len(chosen)}本 ===")
     for task in chosen:
         logger.info(f"  予定: {task.label()}")
